@@ -12,6 +12,9 @@ Ensure the following software packages are installed on your Ubuntu server:
 
 * **Build Tool:** Apache Maven 3.9+ (Global CLI)
 
+## Now we have to connect frontend java app to backend mysql server.
+> Read this first : https://github.com/devrakaops/Task-Manager-Desktop-App/blob/main/DOCS/Safe%20Database%20Connection%20Guide%20(Using%20%60application.properties%60%20%26%20Environment%20Variables).md
+
 * **Database:** MySQL Server 8.0+
 
 ## 🛠️ Step 1: Install Required Stack

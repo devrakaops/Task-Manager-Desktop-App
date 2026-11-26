@@ -1,5 +1,9 @@
 # Safe Database Connection Guide (Using `application.properties` & Environment Variables)
 
+
+<img width="1376" height="768" alt="Gemini_Generated_Image_8cc8k78cc8k78cc8" src="https://github.com/user-attachments/assets/cd81bda5-c2f5-461d-ad6d-236d337a4490" />
+
+
 ## 1. The Problem
 
 When building a Java application, data needs to be saved permanently in a database (such as MySQL). To connect the application to the database, we need:

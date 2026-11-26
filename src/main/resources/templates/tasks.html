@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task Manager</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="page-shell">
+    <section class="hero-card">
+        <div>
+            <p class="eyebrow">Task Manager</p>
+            <h1>Track work with a clean Spring Boot starter app</h1>
+            <p class="hero-copy">
+                Manage tasks from a simple web UI and use the same data through REST APIs.
+                Pagination, filtering, validation, sample data, and operational endpoints are included.
+            </p>
+        </div>
+        <a class="primary-button" th:href="@{/tasks/new}">Create New Task</a>
+    </section>
+
+    <div th:if="${successMessage}" class="flash-message" th:text="${successMessage}"></div>
+
+    <section class="panel">
+        <form class="filter-grid" th:action="@{/tasks}" method="get">
+            <div>
+                <label for="keyword">Search</label>
+                <input id="keyword" type="text" name="keyword" th:value="${keyword}" placeholder="Search by title or description">
+            </div>
+            <div>
+                <label for="status">Status</label>
+                <select id="status" name="status">
+                    <option value="">All statuses</option>
+                    <option th:each="taskStatus : ${taskStatuses}"
+                            th:value="${taskStatus}"
+                            th:text="${#strings.replace(taskStatus.name(), '_', ' ')}"
+                            th:selected="${selectedStatus == taskStatus}">
+                    </option>
+                </select>
+            </div>
+            <div>
+                <label for="size">Page Size</label>
+                <select id="size" name="size">
+                    <option th:value="5" th:selected="${size == 5}">5</option>
+                    <option th:value="10" th:selected="${size == 10}">10</option>
+                    <option th:value="20" th:selected="${size == 20}">20</option>
+                </select>
+            </div>
+            <div class="filter-actions">
+                <button class="secondary-button" type="submit">Apply Filters</button>
+                <a class="text-link" th:href="@{/tasks}">Reset</a>
+            </div>
+        </form>
+    </section>
+
+    <section class="panel">
+        <div class="panel-heading">
+            <h2>Tasks</h2>
+            <p th:text="${taskPage.totalElements + ' total task(s)'}"></p>
+        </div>
+
+        <div th:if="${#lists.isEmpty(tasks)}" class="empty-state">
+            <h3>No tasks found</h3>
+            <p>Try a different search term or create a new task to get started.</p>
+        </div>
+
+        <div th:unless="${#lists.isEmpty(tasks)}" class="task-grid">
+            <article class="task-card" th:each="task : ${tasks}">
+                <div class="task-card-head">
+                    <span class="status-pill"
+                          th:classappend="${task.status.name() == 'DONE'} ? ' status-done' : (${task.status.name() == 'IN_PROGRESS'} ? ' status-progress' : ' status-pending')"
+                          th:text="${#strings.replace(task.status.name(), '_', ' ')}">
+                    </span>
+                    <span class="task-date"
+                          th:text="${#temporals.format(task.createdDate, 'dd MMM yyyy HH:mm')}"></span>
+                </div>
+                <h3 th:text="${task.title}"></h3>
+                <p th:text="${task.description != null && !task.description.isBlank() ? task.description : 'No description provided.'}"></p>
+                <div class="task-actions">
+                    <a class="secondary-button" th:href="@{/tasks/{id}/edit(id=${task.id})}">Edit</a>
+                    <form th:action="@{/tasks/{id}/delete(id=${task.id})}" method="post"
+                          onsubmit="return confirm('Delete this task?');">
+                        <button class="danger-button" type="submit">Delete</button>
+                    </form>
+                </div>
+            </article>
+        </div>
+
+        <div th:if="${taskPage.totalPages > 1}" class="pagination">
+            <a th:if="${!taskPage.first}"
+               th:href="@{/tasks(page=${taskPage.number - 1}, size=${size}, keyword=${keyword}, status=${selectedStatus})}">
+                Previous
+            </a>
+            <span th:text="${'Page ' + (taskPage.number + 1) + ' of ' + taskPage.totalPages}"></span>
+            <a th:if="${!taskPage.last}"
+               th:href="@{/tasks(page=${taskPage.number + 1}, size=${size}, keyword=${keyword}, status=${selectedStatus})}">
+                Next
+            </a>
+        </div>
+    </section>
+
+    <section class="api-panel">
+        <h2>REST API Quick Start</h2>
+        <code>GET /api/tasks</code>
+        <code>POST /api/tasks</code>
+        <code>GET /api/tasks/{id}</code>
+        <code>PUT /api/tasks/{id}</code>
+        <code>DELETE /api/tasks/{id}</code>
+    </section>
+</main>
+</body>
+</html>

@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${formTitle}">Task Form</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+<main class="page-shell narrow-shell">
+    <section class="hero-card compact-card">
+        <div>
+            <p class="eyebrow">Task Form</p>
+            <h1 th:text="${formTitle}">Create Task</h1>
+            <p class="hero-copy">Use this form to create or update a task with validation and clear defaults.</p>
+        </div>
+        <a class="text-link" th:href="@{/tasks}">Back to Tasks</a>
+    </section>
+
+    <section class="panel">
+        <form th:action="${taskId != null} ? @{/tasks/{id}/edit(id=${taskId})} : @{/tasks}"
+              th:object="${taskRequest}"
+              method="post"
+              class="task-form">
+            <div>
+                <label for="title">Title</label>
+                <input id="title" type="text" th:field="*{title}" placeholder="Enter task title">
+                <p class="field-error" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></p>
+            </div>
+
+            <div>
+                <label for="description">Description</label>
+                <textarea id="description" th:field="*{description}" rows="5" placeholder="Describe the task"></textarea>
+                <p class="field-error" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></p>
+            </div>
+
+            <div>
+                <label for="status">Status</label>
+                <select id="status" th:field="*{status}">
+                    <option th:each="taskStatus : ${taskStatuses}"
+                            th:value="${taskStatus}"
+                            th:text="${#strings.replace(taskStatus.name(), '_', ' ')}">
+                    </option>
+                </select>
+                <p class="field-error" th:if="${#fields.hasErrors('status')}" th:errors="*{status}"></p>
+            </div>
+
+            <div class="form-actions">
+                <button class="primary-button" type="submit" th:text="${submitLabel}">Save</button>
+                <a class="secondary-button" th:href="@{/tasks}">Cancel</a>
+            </div>
+        </form>
+    </section>
+</main>
+</body>
+</html>

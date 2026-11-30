@@ -1,0 +1,30 @@
+# ==========================================
+# Stage 1: Build the JAR using Maven + JDK
+# ==========================================
+FROM maven:3.9-eclipse-temurin-17 AS builder
+WORKDIR /build
+
+# Copy pom.xml first and download dependencies (cached layer if pom.xml hasn't changed)
+COPY pom.xml .
+RUN mvn dependency:go-offline -B
+
+# Copy source code and build the JAR
+COPY src ./src
+RUN mvn clean package -DskipTests
+
+# ==========================================
+# Stage 2: Run the JAR using a lightweight JRE
+# ==========================================
+FROM eclipse-temurin:17-jre-alpine AS runtime
+WORKDIR /app
+
+# Create a non-root user for better security
+RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+
+# Copy only the built JAR from the builder stage
+COPY --from=builder /build/target/*.jar app.jar
+
+USER appuser
+EXPOSE 8080
+
+ENTRYPOINT ["java", "-jar", "app.jar"]

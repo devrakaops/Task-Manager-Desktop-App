@@ -5,7 +5,7 @@ FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
 
 # 3. Copy your built JAR file from the target folder into the container
-COPY target/App.jar app.jar
+COPY target/task-manager-0.0.1-SNAPSHOT.jar app.jar
 
 # 4. Expose the port your Java application runs on
 EXPOSE 8080

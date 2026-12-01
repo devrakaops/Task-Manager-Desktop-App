@@ -1,9 +1,3 @@
-apiVersion: storage.k8s.io/v1
-kind: StorageClass
-metadata:
-  name: standard-local-storage
-provisioner: kubernetes.io/no-provisioner
-volumeBindingMode: WaitForFirstConsumer
 ---
 # Optional standalone PVC if you need a pre-bound volume outside the StatefulSet template.
 # MySQL StatefulSet below uses volumeClaimTemplates for per-pod persistent storage.
@@ -12,7 +6,7 @@ kind: PersistentVolumeClaim
 metadata:
   name: mysql-shared-pvc
 spec:
-  storageClassName: standard-local-storage
+  storageClassName: local-path
   accessModes:
     - ReadWriteOnce
   resources:

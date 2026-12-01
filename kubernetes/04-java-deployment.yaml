@@ -27,22 +27,7 @@ spec:
                 name: java-app-config
             - secretRef:
                 name: mysql-secrets
-          readinessProbe:
-            httpGet:
-              path: /actuator/health
-              port: 8080
-            initialDelaySeconds: 20
-            periodSeconds: 10
-            failureThreshold: 3
-          livenessProbe:
-            httpGet:
-              path: /actuator/health
-              port: 8080
-            initialDelaySeconds: 40
-            periodSeconds: 15
-            failureThreshold: 3
-          resources:
-            requests:
+         
               memory: "256Mi"
               cpu: "250m"
             limits:

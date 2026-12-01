@@ -17,7 +17,7 @@ spec:
       containers:
         - name: my-java-app
           # Replace with your pushed container registry image, e.g. <registry>/my-java-app:1.0
-          image: my-java-app:1.0
+          image: dollyjangid/task-manager:v
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080

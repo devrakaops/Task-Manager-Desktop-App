@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: my-java-app
-          image: dollyjangid/task-manager:v15
+          image: yourdockerhub/task-manager:v21
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080

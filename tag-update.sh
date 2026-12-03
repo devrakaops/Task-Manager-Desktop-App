@@ -20,7 +20,7 @@ git pull --rebase origin main
 # Update Docker Image
 echo "Updating Docker image..."
 
-sed -i "s|image:.*|image: ${IMAGE_NAME}:${IMAGE_TAG}|" "$DEPLOYMENT_FILE"
+sed -i "s|image:.*|image: ${IMAGE_NAME}:v${IMAGE_TAG}|" "$DEPLOYMENT_FILE"
 
 # Git Commit and Push
 echo "Pushing updated deployment file to GitHub..."

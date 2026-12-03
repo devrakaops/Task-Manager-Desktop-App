@@ -1,0 +1,11 @@
+echo "First Stage: Code Checkout"
+ls 
+echo "Maven Code Build"
+cd $WORKSPACE
+mvn clean package
+docker image prune -a -f
+docker image build . -t task-manager:v$BUILD_NUMBER
+docker tag task-manager:v$BUILD_NUMBER  docker.io/dollyjangid/task-manager:v$BUILD_NUMBER
+echo "$DOCPASS" | docker login -u $DOCUSERNAME --password-stdin
+docker push docker.io/dollyjangid/task-manager:v$BUILD_NUMBER
+bash tag-update.sh

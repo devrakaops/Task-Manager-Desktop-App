@@ -6,7 +6,7 @@ set -e
 echo "Starting Kubernetes Deployment Update..."
 
 # Docker Image Details
-IMAGE_NAME="yourdockerhub/task-manager"
+IMAGE_NAME="dollyjangid/task-manager"
 IMAGE_TAG="v${BUILD_NUMBER}"
 
 # Kubernetes Deployment File

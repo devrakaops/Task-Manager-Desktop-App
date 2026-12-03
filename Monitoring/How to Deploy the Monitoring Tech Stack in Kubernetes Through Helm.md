@@ -1,4 +1,10 @@
+
+
 # How to Deploy the Monitoring Tech Stack in Kubernetes Through Helm
+> <img width="2336" height="1752" alt="a581aa5e-7d30-4dfc-abb4-e6648a4603b1" src="https://github.com/user-attachments/assets/935b09ce-df5e-40fe-90a6-a58201b69fd7" />
+
+
+
 
 This guide covers the complete end-to-end setup for deploying **Prometheus, Grafana, Loki, Exporters, and Grafana Alloy (Log Collector)** in a single automated Helm release, with Grafana exposed directly via **NodePort** (no `kubectl port-forward` required).
 
@@ -118,3 +124,5 @@ kubectl get all -n monitoring
 ```
 
 Confirm that the output returns `No resources found` or `Error from server (NotFound): namespaces "monitoring" not found`.
+
+

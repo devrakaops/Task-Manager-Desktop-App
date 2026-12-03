@@ -27,7 +27,7 @@ echo "Pushing updated deployment file to GitHub..."
 
 git add "$DEPLOYMENT_FILE"
 
-git commit -m "Update Docker image to ${IMAGE_TAG}"
+git commit -m "Update Docker image to new tag version v${IMAGE_TAG}"
 
 git push origin main
 

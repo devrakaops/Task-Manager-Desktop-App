@@ -1,0 +1,59 @@
+pipeline {
+    agent any
+
+    environment {
+        // Use credentials() helper with your exact Jenkins Credential IDs
+        DOCPASS     = credentials('docker-password')
+        DOCUSERNAME = credentials('docker-username')
+    }
+
+    stages {
+        stage('Code Checkout') {
+            steps {
+                git branch: 'main', url: 'https://github.com/devrakaops/Task-Manager-Desktop-App.git'
+            }
+        }
+
+        stage('Maven Code Build') {
+            steps {
+                sh 'mvn clean package'
+            }
+        }
+
+        stage('Remove Old Docker Images') {
+            steps {
+                sh 'docker image prune -a -f'
+            }
+        }
+
+        stage('Docker Image Build') {
+            steps {
+                sh 'docker image build . -t task-manager:v$BUILD_NUMBER'
+            }
+        }
+
+        stage('ReTag the Docker Image') {
+            steps {
+                sh 'docker tag task-manager:v$BUILD_NUMBER docker.io/dollyjangid/task-manager:v$BUILD_NUMBER'
+            }
+        }
+
+        stage('Docker Hub Login') {
+            steps {
+                sh 'echo "$DOCPASS" | docker login -u "$DOCUSERNAME" --password-stdin'
+            }
+        }
+
+        stage('Push Docker Image') {
+            steps {
+                sh 'docker push docker.io/dollyjangid/task-manager:v$BUILD_NUMBER'
+            }
+        }
+
+        stage('Tag Update to GitHub') {
+            steps {
+                sh 'bash tag-update.sh'
+            }
+        }
+    }
+}
